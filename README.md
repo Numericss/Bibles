@@ -1,6 +1,6 @@
 # OBS Bible Plugin for macOS, Windows and Ubuntu
 
-Show Bible verses on your stream. You search in a dock inside OBS, click a verse, and it appears on screen. Everything runs locally on your computer, and no generator app is needed.
+Show Bible verses on your stream. You search in a dock inside OBS, pick a verse, and it appears on screen as an overlay. A small local server on `127.0.0.1:8765` connects the two, so everything stays on your computer and no generator app is needed.
 
 **New here? Follow the [step-by-step setup guide for Windows, macOS and Ubuntu](docs/SETUP.md).** The details below describe macOS.
 
