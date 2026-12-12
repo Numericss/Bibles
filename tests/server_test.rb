@@ -41,7 +41,8 @@ class ServerTest < Minitest::Test
   end
 
   def test_assets_and_health
-    %w[obs-bible-plugin-dock/index.html obs-bible-plugin-browser/index.html obs-bible-plugin-browser/main.js].each do |path|
+    %w[obs-bible-plugin-dock/index.html obs-bible-plugin-browser/index.html obs-bible-plugin-browser/main.js obs-bible-search/index.html
+       obs-bible-search/overlay.html obs-bible-search/engine.js].each do |path|
       assert_equal "200", get("/#{path}").code
     end
     assert_equal BibleServer::HEALTH_BODY, get("/healthz").body

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bible Search Dock</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dock">
+  <header>
+    <div class="row">
+      <select id="bible" aria-label="Bible"></select>
+      <select id="scope" aria-label="Search in">
+        <option value="all">All books</option>
+        <option value="ot">Old Testament</option>
+        <option value="nt">New Testament</option>
+        <option value="gospels">Gospels</option>
+      </select>
+    </div>
+    <input id="query" type="search" autocomplete="off" spellcheck="false" autofocus
+           placeholder="Reference (jn 3 16) or words (so loved)" aria-label="Search">
+    <div id="hint" role="status" aria-live="polite">Loading Bibles…</div>
+    <div id="recent"></div>
+  </header>
+
+  <ol id="results"></ol>
+
+  <footer>
+    <div id="live">Nothing on screen</div>
+    <div class="row">
+      <button id="prev" type="button" title="Previous verse (Left)">&#8592; Prev</button>
+      <button id="next" type="button" title="Next verse (Right)">Next &#8594;</button>
+      <button id="hide" type="button" title="Clear the screen (Esc)">Hide</button>
+    </div>
+    <div class="row">
+      <label>Size <input id="size" type="range" min="60" max="160" step="5" value="100"></label>
+      <select id="position" aria-label="Position on screen">
+        <option value="bottom">Lower third</option>
+        <option value="center">Center</option>
+        <option value="top">Top</option>
+      </select>
+    </div>
+  </footer>
+
+  <script src="engine.js"></script>
+  <script src="dock.js"></script>
+</body>
+</html>

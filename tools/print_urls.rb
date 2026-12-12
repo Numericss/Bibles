@@ -12,4 +12,8 @@ puts
 puts "Bible Text Browser Source URL:"
 puts "http://127.0.0.1:#{port}/obs-bible-plugin-browser/index.html"
 puts
+puts "New search dock and overlay (use these two together):"
+puts "http://127.0.0.1:#{port}/obs-bible-search/index.html"
+puts "http://127.0.0.1:#{port}/obs-bible-search/overlay.html"
+puts
 puts "Both must use the same address and port so the dock can control the overlay."

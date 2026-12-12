@@ -9,6 +9,7 @@ DEST="$HOME/Library/Application Support/obs-studio/obs-bible-plugin"
 mkdir -p "$DEST"
 ditto "$SCRIPT_DIR/obs-bible-plugin-browser" "$DEST/obs-bible-plugin-browser"
 ditto "$SCRIPT_DIR/obs-bible-plugin-dock" "$DEST/obs-bible-plugin-dock"
+ditto "$SCRIPT_DIR/obs-bible-search" "$DEST/obs-bible-search"
 ditto "$SCRIPT_DIR/tools" "$DEST/tools"
 cp "$SCRIPT_DIR/Start OBS Bible Server.command" "$DEST/Start OBS Bible Server.command"
 chmod +x "$DEST/Start OBS Bible Server.command" "$DEST/tools/"*.rb
