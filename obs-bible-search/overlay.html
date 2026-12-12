@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Bible Search Overlay</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; overflow: hidden; background: transparent; }
+    body { display: flex; flex-direction: column; justify-content: flex-end; font-family: Georgia, serif; }
+    body.center { justify-content: center; }
+    body.top { justify-content: flex-start; }
+    #card {
+      margin: 4vh 5vw;
+      padding: 3vh 3vw;
+      background: rgba(20, 16, 44, .88);
+      border-left: .8vw solid #8f7bff;
+      border-radius: 1vw;
+      color: #fff;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(2vh);
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    #card.visible { opacity: 1; transform: none; }
+    #heading { font-weight: bold; margin-bottom: .4em; font-size: .85em; color: #cfc4ff; }
+    @media (prefers-reduced-motion: reduce) { #card { transition: none; transform: none; } }
+  </style>
+</head>
+<body>
+  <div id="card">
+    <div id="heading"></div>
+    <div id="text"></div>
+  </div>
+  <script>
+    "use strict";
+    const card = document.getElementById("card");
+    const channel = new BroadcastChannel("obs-bible-search");
+    let current = null;
+
+    // Shrinks long passages until the card fits within the screen.
+    function fit() {
+      let size = innerWidth * 0.028 * (current.size / 100);
+      card.style.fontSize = `${size}px`;
+      while (card.offsetHeight > innerHeight * 0.9 && size > 10) card.style.fontSize = `${size -= 1}px`;
+    }
+
+    function apply(data) {
+      if (data.type === "hide") return card.classList.remove("visible");
+      if (data.type !== "show") return;
+      current = data;
+      document.body.className = data.position;
+      document.getElementById("heading").textContent = `${data.reference} (${data.abbreviation})`;
+      document.getElementById("text").textContent = data.text;
+      fit();
+      card.classList.add("visible");
+    }
+
+    channel.addEventListener("message", (event) => apply(event.data));
+    addEventListener("resize", () => current && fit());
+    channel.postMessage({ type: "hello" });
+  </script>
+</body>
+</html>

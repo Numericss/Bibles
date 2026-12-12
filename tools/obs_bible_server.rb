@@ -23,7 +23,7 @@ server = WEBrick::HTTPServer.new(
 )
 
 # Serve only the two plugin folders, not repository files or server logs.
-%w[obs-bible-plugin-dock obs-bible-plugin-browser].each do |folder|
+%w[obs-bible-plugin-dock obs-bible-plugin-browser obs-bible-search].each do |folder|
   server.mount("/#{folder}", WEBrick::HTTPServlet::FileHandler, root.join(folder).to_s,
                FancyIndexing: false)
 end
